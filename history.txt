@@ -1,0 +1,558 @@
+    1  git log
+    2  git log --oneline
+    3  git tag version1 325a7b1
+    4  git tag version2 761f6e9
+    5  git tag version3 e486590
+    6  git tag
+    7  git push origin --tags
+    8  mkdir week2tags
+    9  cd week2tags
+   10  git init
+   11  git clone https://github.com/X00226716-maggie/devopsWeek1
+   12  git tags
+   13  git tag
+   14  cd devopsWeek1
+   15  git tag
+   16  git fetch --tags
+   17  git fetch origin tag version1
+   18  git branch
+   19  git checkout -b version1branch version1
+   20  vi hellow.sh
+   21  cat hellow.sh
+   22  git add .
+   23  git commit -m "fourth commit"
+   24  curl icanhazip.com
+   25  cd devops/week2/devopsWeek1
+   26  ls
+   27  git status
+   28  cat hellow.shm-a
+   29  cat hellow.sh
+   30  rm hellow.shm-a
+   31  ls
+   32  git add hellow.sh
+   33  git status
+   34  cd week2tags
+   35  cd devopsWeek1
+   36  git branch
+   37  git switch version1branch
+   38  ls
+   39  cat hellow.sh
+   40  echo "Hello devops week1 tag test" > hellow.sh
+   41  cat hellow.sh
+   42  git add hellow.sh
+   43  git commit -m "fifth commit"
+   44  git push -u origin version1branch
+   45  clear
+   46  cd ..
+   47  cd week1
+   48  git init
+   49  ssh-keygen -t ed25519 -C "X00226716@myTUDublin.ie"
+   50  cat ~/.ssh/id_ed25519.pub
+   51  git remote add origin git@github.com:X00226716-maggie/devopsWeek1.git
+   52  git remote set-url origin git@github.com:X00226716-maggie/devopsWeek1.git
+   53  git remote -v
+   54  git init
+   55  git status
+   56  curl icanhazip.com
+   57  ls
+   58  cat week4
+   59  cat week4.txt
+   60  vi week4.txt
+   61  curl icanhazip.com
+   62  mongosh "mongodb+srv://cluster0.0itr0wc.mongodb.net/" --apiVersion 1 --username x00226716_db_user
+   63  ls
+   64  cat ~/.ssh/id_ed25519.pub
+   65  curl icanhazip.com
+   66  mongosh "mongodb+srv://cluster0.0itr0wc.mongodb.net/" --apiVersion 1 --username x00226716_db_user
+   67  git --version
+   68  ssh -V
+   69  ls -la ~/.ssh
+   70  ssh -T git@github.com
+   71  git clone git@github.com:pearse1104/X00226716.git
+   72  cd X00226716
+   73  echo "test for ca1" > test.txt
+   74  cat test.txt
+   75  git add test.txt
+   76  git commit -m "add test file hopefully"
+   77  git push
+   78  mkdir ca
+   79  cd ca
+   80  ls
+   81  cd X00226716
+   82  ls
+   83  git clone pearse1104/CA1/SOFTWARE
+   84  cd..
+   85  cd ..
+   86  cd pearse1104
+   87  git remote add origin https://github.com/pearse1104/X00226716
+   88  git status
+   89  git remote -v
+   90  git remote add origin github.com/pearse1104/X00226716
+   91  git remote add origin 
+   92  git remote add origin github.com/X00226716-maggie
+   93  cd X00226716
+   94  ls
+   95  git status
+   96  git remote -v
+   97  git remote add origin git@github.com:pearse1104/X00226716.git
+   98  git clone pearse1104/CA1-SOFTWARE
+   99  git remote add origin git@github.com:pearse1104/CA1-SOFTWARE.git
+  100  cd ..
+  101  git remote add origin git@github.com:pearse1104/X00226716.git
+  102  git remote add origin git@github.com:pearse1104/CA1-SOFTWARE.git
+  103  cd X00226716
+  104  mkdr devopsCA1sw
+  105  mkdir devopsCA1sw
+  106  cd ..
+  107  cd devopsCA1sw
+  108  git@github.com:X00226716-maggie/devopsCA1sw.git
+  109  git remote add origin git@github.com:pearse1104/CA1-SOFTWARE
+  110  git remote add origin 
+  111  ls
+  112  cd X00226716
+  113  cd pearse1104
+  114  cd CA1-SOFTWARE
+  115  git clone Collab
+  116  git clone git@github.com:pearse1104/CA1-SOFTWARE.git
+  117  ls
+  118  cd CA1-SOFTWARE
+  119  lsd
+  120  ls
+  121  bash user-setup.sh
+  122  ls
+  123  git add user.txt devopsCA1sw
+  124  mv user.txt devopsCA1sw
+  125  ls
+  126  mv user-setup.sh devopsCA1aw
+  127  ls
+  128  cd devopsCA1sw
+  129  docker run --name redis-tutorial -p 6379:6379 -d redis:latest
+  130  git clone https://github.com/X00226716-maggie/lab9.git
+  131  cd lab9
+  132  ls
+  133  nano validate-data.sh
+  134  chmod +x validate-data.sh
+  135  ./validate-data.sh John 0871234567
+  136  bash validate-data.sh "pearse mccarthy" "0831122334"
+  137  bash validate-data.sh "pearse mccarthy" "08311223344"
+  138  bash validate-data.sh "pearseT mccarthy" "0831122334"
+  139  nano validate-data.sh
+  140  ls
+  141  mkdir -p .github/workflows
+  142  cd .github
+  143  cd workflows
+  144  cd basictests.yml
+  145  .github/workflows/basictests.yml
+  146  cat << 'EOF' > .github/workflows/basictests.yml
+  147  name: Basic Tests
+  148  on:
+  149    push:
+  150  jobs:
+  151    lab9-basic-tests:
+  152      runs-on: ubuntu-latest
+  153      steps:
+  154        - name: Checkout repository
+  155          uses: actions/checkout@v4
+  156        - name: Make script executable
+  157          run: chmod +x ./validate-data.sh
+  158        - name: Test valid name and mobile number
+  159          run: |
+  160            result=$(./validate-data.sh John 0871234567)
+  161            echo "Expected: PASS, Actual: $result"
+  162            test "$result" = "PASS"
+  163        - name: Test name exceeding 15 characters
+  164          run: |
+  165            result=$(./validate-data.sh ChristopherAlexander 0871234567)
+  166            echo "Expected: FAIL, Actual: $result"
+  167            test "$result" = "FAIL"
+  168        - name: Test mobile number exceeding 10 characters
+  169          run: |
+  170            result=$(./validate-data.sh John 087123456789)
+  171            echo "Expected: FAIL, Actual: $result"
+  172            test "$result" = "FAIL"
+  173  EOF
+  174  cat << 'EOF' > .github/workflows/basictests.yml
+  175  name: Basic Tests
+  176  on:
+  177    push:
+  178  jobs:
+  179    lab9-basic-tests:
+  180      runs-on: ubuntu-latest
+  181      steps:
+  182        - name: Checkout repository
+  183          uses: actions/checkout@v4
+  184        - name: Make script executable
+  185          run: chmod +x ./validate-data.sh
+  186        - name: Test valid name and mobile number
+  187          run: |
+  188            result=$(./validate-data.sh John 0871234567)
+  189            echo "Expected: PASS, Actual: $result"
+  190            test "$result" = "PASS"
+  191        - name: Test name exceeding 15 characters
+  192          run: |
+  193            result=$(./validate-data.sh ChristopherAlexander 0871234567)
+  194            echo "Expected: FAIL, Actual: $result"
+  195            test "$result" = "FAIL"
+  196        - name: Test mobile number exceeding 10 characters
+  197          run: |
+  198            result=$(./validate-data.sh John 087123456789)
+  199            echo "Expected: FAIL, Actual: $result"
+  200            test "$result" = "FAIL"
+  201  EOF
+  202  cat << 'EOF' > .github/workflows/basictests.yml
+  203  name: Basic Tests
+  204  on:
+  205    push:
+  206  jobs:
+  207    lab9-basic-tests:
+  208      runs-on: ubuntu-latest
+  209      steps:
+  210        - name: Checkout repository
+  211          uses: actions/checkout@v4
+  212        - name: Make script executable
+  213          run: chmod +x ./validate-data.sh
+  214        - name: Test valid name and mobile number
+  215          run: |
+  216            result=$(./validate-data.sh John 0871234567)
+  217            echo "Expected: PASS, Actual: $result"
+  218            test "$result" = "PASS"
+  219        - name: Test name exceeding 15 characters
+  220          run: |
+  221            result=$(./validate-data.sh ChristopherAlexander 0871234567)
+  222            echo "Expected: FAIL, Actual: $result"
+  223            test "$result" = "FAIL"
+  224        - name: Test mobile number exceeding 10 characters
+  225          run: |
+  226            result=$(./validate-data.sh John 087123456789)
+  227            echo "Expected: FAIL, Actual: $result"
+  228            test "$result" = "FAIL"
+  229  EOF
+  230  cat << 'EOF' > .github/workflows/basictests.yml
+  231  name: Basic Tests
+  232  on:
+  233    push:
+  234  jobs:
+  235    lab9-basic-tests:
+  236      runs-on: ubuntu-latest
+  237      steps:
+  238        - name: Checkout repository
+  239          uses: actions/checkout@v4
+  240        - name: Make script executable
+  241          run: chmod +x ./validate-data.sh
+  242        - name: Test valid name and mobile number
+  243          run: |
+  244            result=$(./validate-data.sh John 0871234567)
+  245            echo "Expected: PASS, Actual: $result"
+  246            test "$result" = "PASS"
+  247        - name: Test name exceeding 15 characters
+  248          run: |
+  249            result=$(./validate-data.sh ChristopherAlexander 0871234567)
+  250            echo "Expected: FAIL, Actual: $result"
+  251            test "$result" = "FAIL"
+  252        - name: Test mobile number exceeding 10 characters
+  253          run: |
+  254            result=$(./validate-da
+  255  cat << 'EOF' > basictests.yml
+  256  name: Basic Tests
+  257  on:
+  258    push:
+  259  jobs:
+  260    lab9-basic-tests:
+  261      runs-on: ubuntu-latest
+  262      steps:
+  263        - name: Checkout repository
+  264          uses: actions/checkout@v4
+  265        - name: Make script executable
+  266          run: chmod +x ./validate-data.sh
+  267        - name: Test valid name and mobile number
+  268          run: |
+  269            result=$(./validate-data.sh John 0871234567)
+  270            echo "Expected: PASS, Actual: $result"
+  271            test "$result" = "PASS"
+  272        - name: Test name exceeding 15 characters
+  273          run: |
+  274            result=$(./validate-data.sh ChristopherAlexander 0871234567)
+  275            echo "Expected: FAIL, Actual: $result"
+  276            test "$result" = "FAIL"
+  277        - name: Test mobile number exceeding 10 characters
+  278          run: |
+  279            result=$(./validate-data.sh John 087123456789)
+  280            echo "Expected: FAIL, Actual: $result"
+  281            test "$result" = "FAIL"
+  282  EOF
+  283  ls -l .github/workflows/
+  284  ls
+  285  cat basictests.yml
+  286  cd ~/lab9
+  287  ls -la
+  288  git status
+  289  ls -l .github/workflows/
+  290  git add validate-data.sh
+  291  git add .github/workflows/basictests.yml
+  292  git commit -m "Add basic tests"
+  293  git push
+  294  git remote -v
+  295  git remote set-url origin git@github.com:X00226716-maggie/lab9.git
+  296  ssh -T git@github.com
+  297  git push -u origin main
+  298  git branch
+  299  git switch -c test
+  300  git branch
+  301  cat validate-data.sh
+  302  nano validate-data.sh
+  303  cat validate-data.sh
+  304  git add validate-data.sh
+  305  git commit -m
+  306  git push -u origin main
+  307  git push
+  308  git push - u origin test
+  309  git push -u origin test
+  310  history>history.txt
+  311  nano history.txt
+  312  git branch
+  313  git add history.txt
+  314  git commit -m "Add Lab 9 command history"
+  315  git push origin test
+  316  git switch main
+  317  git pull origin main
+  318  git merge test
+  319  git push origin main
+  320  docker run --name cassandra-lab -p 9042:9042 -d cassandra:latest
+  321  docker exec -it cassandra-lab cqlsh 
+  322  docker ps
+  323  docker exec -it cassandra-lab cqlsh 
+  324  docker exec -it cassandra-lab cqlsh
+  325  docker rm -f cassandra-lab 
+  326  tar xvf doc.tar
+  327  cd docker-bash
+  328  ls
+  329  docker build -t bash .
+  330  docker run -t bash
+  331  cat dockerfile
+  332  cd ..
+  333  cd docker-your-bash
+  334  ls
+  335  cp ../docker-bash/dockerfile
+  336  cp ../docker-bash/dockerfile .
+  337  ls
+  338  nano dockerfile
+  339  docker build -t bash .
+  340  docker run -t bash
+  341  docker images
+  342  cd ..
+  343  cd docker-py2test
+  344  ls
+  345  nano dockerfile
+  346  docker build -t bash .
+  347  docker run -t bash
+  348  cd ..
+  349  cd docker-py3test
+  350  cp ../docker-py2test/dockerfile .
+  351  ls
+  352  nano dockerfile
+  353  docker build -t bash .
+  354  docker run -t bash
+  355  docker ps -a
+  356  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 
+  357  couchbase:latest 
+  358  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  359  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u 
+  360  X00226716 -P Ballyhack13 --scope inventory --collection hotel
+  361  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u 
+  362  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel 
+  363  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory --collection hotel 
+  364  docker exec -i cb-lab cbc create hotel_dublin_02 \  -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \  -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory -collection hotel
+  365  docker exec -i cb-lab cbc create hotel_dublin_02 \  -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \  -U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory -collection hotel
+  366  docker exec -i cb-lab cbc create hotel_dublin_02 \-V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \-U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack --scope inventory -collection hotel
+  367  docker exec -i cb-lab cbc create hotel_dublin_02 \-V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \-U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory --collection hotel
+  368  docker exec -i cb-lab cbc create promo_dublin_flash \-V '{"discount":"20%","valid_city":"Dublin"}' \--expiry 60 \ -U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory -collection hotel
+  369  docker exec -i cb-lab cbc create promo_dublin_flash \-V '{"discount":"20%","valid_city":"Dublin"}' \--expiry 60 \-U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory -collection hotel 
+  370  docker exec -i cb-lab cbc create promo_dublin_flash \-V '{"discount":"20%","valid_city":"Dublin"}' \--expiry 60 \-U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory -collection hotel
+  371  docker exec -i cb-lab cbc create promo_dublin_flash \-V '{"discount":"20%","valid_city":"Dublin"}' \--expiry 60 \-U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory --collection hotel
+  372  docker exec -it cb-lab cbc cat promo_dublin_flash \-U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory --collection hotel
+  373  docker exec -it cb-lab cbc rm hotel_dublin_02 \-U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory --collection hotel
+  374  docker exec -it cb-lab cbc rm hotel_dublin_01 \-U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory --collection hotel
+  375  docker exec -it cb-lab cbc rm hotel_tallaght_01 \-U couchbase://localhost/travel-sample -u X00226716 -P Ballyhack13 --scope inventory --collection hotel
+  376  docker rm -f cb-lab
+  377  curl icanhazip.com
+  378  mongosh "mongodb+srv://cluster0.0itr0wc.mongodb.net/" --apiVersion 1 --username x00226716_db_user
+  379  use ecommerce_retail
+  380  mongosh "mongodb+srv://cluster0.0itr0wc.mongodb.net/" --apiVersion 1 --username x00226716_db_user
+  381  use ecommerce_retail
+  382  mongosh "mongodb+srv://cluster0.0itr0wc.mongodb.net/" --apiVersion 1 --username x00226716_db_user
+  383  curl icanhazip.com
+  384  ls
+  385  ls -al ~/.ssh
+  386  cat ~/.ssh/id_ed25519.pub
+  387  ssh -T git@github.com
+  388  git clone git@github.com:X00226716-maggie/devopsWeek1.git
+  389  git clone git@github.com:X00226716-maggie/lab11.git
+  390  cd lab11
+  391  cd devopsWeek1
+  392  git switch -c CR101
+  393  ls
+  394  vi cr101.sh
+  395  git add cr101.sh
+  396  git commit -m cr101.sh -m "cr101"
+  397  git push origin CR101
+  398  git switch -c CR102
+  399  vi cr102.sh
+  400  git add cr102.sh
+  401  git commit -m cr102.sh -m "cr102"
+  402  git pull origin main
+  403  git checkout main
+  404  git pull
+  405  git merge origin/CR102
+  406  git clone git@github.com:X00226716-maggie/devopsWeek1.git
+  407  git pull origin main
+  408  git checkout main
+  409  git merge origin/CR102
+  410  git push -u origin main
+  411  git branch
+  412  git clone git@github.com:X00226716-maggie/devopsWeek1.git
+  413  cd devopsWeek1
+  414  ls
+  415  git clone git@github.com:X00226716-maggie/devsopsProj.git
+  416  bash count1.sh
+  417  cd devopsProj
+  418  cd devsopsProj
+  419  nano count1.sh
+  420  bash count1.sh
+  421  nano count1.sh
+  422  nano count2.sh
+  423  nano count3.sh
+  424  nano count4.sh
+  425  nano count5.sh
+  426  nano count6.sh
+  427  nano count7.sh
+  428  nano count8.sh
+  429  nano count9.sh
+  430  nano count10.sh
+  431  bash count1.sh
+  432  mkdir v1
+  433  cd v1
+  434  clone git@github.com:X00226716-maggie/devsopsProj.git
+  435  git clone git@github.com:X00226716-maggie/devsopsProj.git
+  436  switch branch -c ONE-V1
+  437  git switch branch -c ONE-V1
+  438  ls
+  439  cd lab11
+  440  ls
+  441  nano index.html
+  442  mkdir -p .github/workflows
+  443  nano .github/workflows/cicd.yml
+  444  git add .
+  445  git commit -m "cicd v1"
+  446  git push origin main
+  447  nano index.html
+  448  nano .github/workflows/cicd.yml
+  449  git add .
+  450  git commit -m "cicd v1--"
+  451  git push origin main
+  452  nano .github/workflows/bash-ci.yml
+  453  git add .
+  454  git commit -m "having 2 workflows"
+  455  git push origin main
+  456  ls
+  457  git help
+  458  git clone git@github.com:pearse1104/devopsCA2q1.git
+  459  ls
+  460  cd devopsCA2q1
+  461  ls
+  462  cd ..
+  463  git clone git@github.com:X00226716-maggie/DevOpsCA2q1.git
+  464  cd DevOpsCA2q1
+  465  cp ../devopsCA2q1/index.html
+  466  cp ../devopsCA2q1/index.html .
+  467  cp ../devopsCA2q1/cicd.yml .
+  468  ls
+  469  git add cicd.yml
+  470  git add index.html
+  471  git commit - "adding files"
+  472  git commit
+  473  git commit "adding files"
+  474  git commit -m "index.html"
+  475  git push origin main
+  476  git status
+  477  whoami > Me.txt
+  478  his
+  479  history > History.txt
+  480  git add .
+  481  git commit -m "txt files"
+  482  git push origin main
+  483  git fetch
+  484  git push origin main
+  485  git push 
+  486  git status
+  487  git pull
+  488  git config pull.rebase false
+  489  git pull
+  490  git status
+  491  git push 
+  492  git push origin main
+  493  cd ..
+  494  git clone git@github.com:pearse1104/devopsCA2q2.git
+  495  cp ../devopsCA2q2/bash-ci.yml .
+  496  cp ../DevOpsCA2q2/bash-ci.yml .
+  497  cd DevOpsCA2q2
+  498  cd devopsCA2q2
+  499  ls
+  500  cd ..
+  501  cp ../devopsCA2q2/bash-ci.yml .
+  502  cp ../devopsCA2q2/index.html .
+  503  git clone git@github.com:pearse1104/DevOpsCA2q2.git
+  504  cd DevOpsCA2q2
+  505  ls
+  506  cp ../DevOpsCA2q2/bash-ci.yml .
+  507  cp ../devopsCA2q2/index.html .
+  508  git clone git@github.com:X00226716-maggie/DevOpsCA2q2.git
+  509  cd ..
+  510  ls
+  511  cd DevOpaCA2q2
+  512  cd DevOpsCA2q2
+  513  ls
+  514  cd DevOpsCA2q2
+  515  ls
+  516  cp ../DevOpsCA2q2/index.html .
+  517  cd ..
+  518  git clone git@github.com:X00226716-maggie/DevOpsCA2q2-real.git
+  519  cd DevOpsCA2q2-real
+  520  cp ../DevOpsCA2q2/index.html .
+  521  cp ../DevOpsCA2q2/hello.sh .
+  522  cp ../DevOpsCA2q2/bash-ci.yml .
+  523  ls
+  524  git add .
+  525  git commit -m "first fils"
+  526  git push
+  527  git add hellow.sh
+  528  git add hello.sh
+  529  git commit -m "fixed syntax"
+  530  nano hello.sh
+  531  git add hello.sh
+  532  git commit -m "fixed syntax"
+  533  git push
+  534  nano bash-ci.yml
+  535  git switch -c BASH-CI
+  536  nano hello.sh
+  537  git checkout main
+  538  git pull origin main
+  539  git pull BASH-CI
+  540  git merge BASH-CI
+  541  git push origin main
+  542  git push --help
+  543  git merge
+  544  git merge BASH-CI
+  545  gut push
+  546  git push
+  547  chmod +x hello.sh
+  548  mkdir -p .github/workflows
+  549  git add hello.sh
+  550  git commit -m
+  551  git commit -m "heloooooo"
+  552  git push -u origin main
+  553  help
+  554  git push origin BASH-CI
+  555  git merge BASH-CI
+  556  git push origin main
+  557  whoami > Me.txt
+  558  history > history.txt
